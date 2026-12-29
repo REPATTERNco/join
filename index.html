@@ -69,7 +69,7 @@ wistia-player{display:block;width:100%}
 .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgba(255,255,255,.94);transition:transform .25s}
 .play::after{content:"";position:absolute;left:34px;top:27px;border-left:24px solid var(--brown);border-block:15px solid transparent}
 .cover:hover .play{transform:scale(1.07)}
-#vsl .play{left:clamp(20px,3vw,40px);top:auto;bottom:clamp(20px,3vw,40px);margin:0}#vsl .cover::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(35,26,20,.6))}
+#vsl .play{left:clamp(20px,3vw,40px);top:auto;bottom:clamp(20px,3vw,40px);margin:0}#vsl .cover{background:#2a211b}#vsl .cover::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(35,26,20,.6))}
 .say{position:absolute;left:calc(clamp(20px,3vw,40px) + 104px);bottom:calc(clamp(20px,3vw,40px) + 42px);transform:translateY(50%);font:400 clamp(24px,2.4vw,34px)/1.1 var(--serif)}
 @media(max-width:900px){.say{left:calc(clamp(20px,3vw,40px) + 84px);bottom:calc(clamp(20px,3vw,40px) + 34px)}}
 .note{position:absolute;inset:auto 0 0;padding:12px 16px;background:rgba(43,33,27,.86);color:#fff;font-size:14px;text-align:center}
@@ -288,7 +288,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
   <div class="h-video">
   <div class="player wide" id="vsl">
     <wistia-player id="vsl-player" media-id="nfd3x3acoj" aspect="1.7777777777777777"></wistia-player>
-    <button type="button" class="cover" aria-label="Play Dr. Lily’s video"><img src="img/video.webp" width="2000" height="1125" decoding="async" alt="Dr. Lily outdoors, looking into the camera"><span class="play" aria-hidden="true"></span><span class="say">Hear it <em>from Dr. Lily</em></span></button>
+    <button type="button" class="cover" aria-label="Play Dr. Lily’s video"><img src="img/video.webp" width="2000" height="1125" decoding="sync" alt="Dr. Lily outdoors, looking into the camera"><span class="play" aria-hidden="true"></span><span class="say">Hear it <em>from Dr. Lily</em></span></button>
   </div>
   <figure class="proof wide-only"><blockquote>“Woke up with no back or neck pain this morning and my heart feels whole and open.”</blockquote><figcaption>kukureicrew, REVIVAL member, 1 week in</figcaption></figure>
   </div>
