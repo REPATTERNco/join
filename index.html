@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#2B211B">
 <title>REVIVAL Membership</title>
 <meta name="description" content="Wake up without a stiff neck, tight shoulders or an achy back. Guided workouts from Dr. Lily Baker, a Chiropractic Physician. $49 a month, cancel anytime.">
-<meta property="og:title" content="Wake Up Without a Stiff Neck, Tight Shoulders or an Achy Back">
+<meta property="og:title" content="Unlearn the Posture That Keeps Your Neck, Shoulders and Back Tight">
 <meta property="og:description" content="Wake up without a stiff neck, tight shoulders or an achy back. Guided workouts from Dr. Lily Baker, a Chiropractic Physician. $49 a month, cancel anytime.">
 <meta property="og:type" content="website">
 <link rel="preload" as="image" href="img/video.webp">
@@ -270,17 +270,18 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 <section class="hero center" id="video" aria-labelledby="hero-title">
   <div class="h-top">
     <p class="ask">Tried the chiropractor, the PT, the massage, the stretching?</p>
-    <h1 id="hero-title">Wake up without <em>a stiff neck, tight shoulders</em> or an achy back</h1>
+    <h1 id="hero-title">Unlearn the posture that keeps <em>your neck, shoulders and back</em> tight</h1>
     <script>
-    // Headline test. A is the current headline, B the new one. It starts splitting visitors 50/50 once the GA4 ID is filled in; until then everyone sees A. ?h=a or ?h=b forces one.
+    // Everyone sees headline B (Kasper, Dec 29, 2026). A is the previous one. To test them 50/50, fill in the GA4 ID and set REVIVAL_TEST to true. ?h=a or ?h=b forces one.
     window.REVIVAL_GA4 = '';
+    window.REVIVAL_TEST = false;
     (function () {
-      var el = document.getElementById('hero-title'), A = el.innerHTML, B = 'Unlearn the posture that keeps <em>your neck, shoulders and back</em> tight', v = 'a', m = /[?&]h=([ab])\b/.exec(location.search);
+      var el = document.getElementById('hero-title'), B = el.innerHTML, A = 'Wake up without <em>a stiff neck, tight shoulders</em> or an achy back', v = 'b', m = /[?&]h=([ab])\b/.exec(location.search);
       if (m) v = m[1];
-      else if (window.REVIVAL_GA4) { try { v = localStorage.getItem('rev_headline'); } catch (e) {} if (v !== 'a' && v !== 'b') { v = Math.random() < .5 ? 'a' : 'b'; } try { localStorage.setItem('rev_headline', v); } catch (e) {} }
+      else if (window.REVIVAL_GA4 && window.REVIVAL_TEST) { try { v = localStorage.getItem('rev_headline'); } catch (e) {} if (v !== 'a' && v !== 'b') { v = Math.random() < .5 ? 'a' : 'b'; } try { localStorage.setItem('rev_headline', v); } catch (e) {} }
       window.REVIVAL_H = v;
       window.REVIVAL_SET = function (x) { el.innerHTML = x === 'b' ? B : A; window.REVIVAL_H = x; };
-      if (v === 'b') window.REVIVAL_SET('b');
+      if (v === 'a') window.REVIVAL_SET('a');
     })();
     </script>
     <p class="sub">Change the way you hold your whole body, so the tight spots can finally let go. Strength workouts created by a Chiropractic Physician who lived with the same tightness.</p>
@@ -680,7 +681,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
     window.gtag('js', new Date()); window.gtag('config', GA4_ID);
   }
   if (!LIVE) {
-    var sw = document.createElement('div'); sw.className = 'hswitch'; sw.innerHTML = '<span>Preview only. Headline:</span><button type="button" data-h="a">A, current</button><button type="button" data-h="b">B, new</button><span class="sep">Layout:</span><button type="button" data-l="center" aria-pressed="true">Center</button><button type="button" data-l="side" aria-pressed="false">Side</button>';
+    var sw = document.createElement('div'); sw.className = 'hswitch'; sw.innerHTML = '<span>Preview only. Headline:</span><button type="button" data-h="a">Old</button><button type="button" data-h="b">New, live</button><span class="sep">Layout:</span><button type="button" data-l="center" aria-pressed="true">Center</button><button type="button" data-l="side" aria-pressed="false">Side</button>';
     var lay = function (x) { document.querySelector('.hero').classList.toggle('center', x === 'center'); sw.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === x); }); };
     var mark = function () { sw.querySelectorAll('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-h') === window.REVIVAL_H); }); };
     sw.addEventListener('click', function (e) { var h = e.target.getAttribute && e.target.getAttribute('data-h'); var l = e.target.getAttribute && e.target.getAttribute('data-l'); if (l) { lay(l); window.scrollTo(0, 0); } if (h) { window.REVIVAL_SET(h); mark(); window.scrollTo(0, 0); } }); mark(); document.body.appendChild(sw);
