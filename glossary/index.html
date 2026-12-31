@@ -95,7 +95,7 @@ h3{font-size:34px;margin-bottom:12px}h3 small{font-size:21px;color:var(--soft);d
 </div></section>
 <section class="ls" id="letter-y"><h2>Y</h2><div><article id="your-bow"><div class="tx"><h3>Your Bow</h3><p>An open postured position where you’re holding all 10 key areas of the algorithm in tone. This isn’t even possible until at least 2 months of dedicated practice. You’ll feel it in small chunks at a time, be patient, you got this &lt;3</p></div><div class="ph"><figure><div class="im"><img src="img/bow.jpg" width="1000" height="900" alt="Lily on the rock, arms out, chin up, bum up" loading="lazy"></div></figure></div></article>
 </div></section>
-<p id="none" hidden>No term matches that. Try a shorter word.</p><p class="end"><a href="../algorithm/">See the 10 key areas on the body in the Algorithm</a></p></main>
+<p id="none" hidden>No term matches that. Try a shorter word.</p><p class="end"><a href="https://www.repatternco.com/algorithm" target="_top">See the 10 key areas on the body in the Algorithm</a></p></main>
 <script>{
 const q=document.getElementById('q'),A=[...document.querySelectorAll('article')],L=[...document.querySelectorAll('.ls')],N=document.getElementById('none');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();const hit=a=>a.querySelector('h3').textContent.toLowerCase().includes(v);const any=A.some(hit);A.forEach(a=>{a.hidden=!!v&&!(any?hit(a):a.textContent.toLowerCase().includes(v))});L.forEach(s=>{s.hidden=!s.querySelector('article:not([hidden])')});N.hidden=L.some(s=>!s.hidden)});
