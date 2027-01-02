@@ -205,9 +205,20 @@ legend{padding:0;margin-bottom:10px}
 .first.has-video.wide .w-video{width:75%;justify-self:center}   /* desktop: 25% smaller than the card */
 .w-video{min-width:0}
 .w-video-frame{width:100%;border-radius:var(--r);overflow:hidden;background:var(--brown)}
-.w-video-frame wistia-player{display:block;width:100%;height:100%}
-.w-video-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
-  color:var(--cream);background:var(--brown);font-family:var(--display);font-size:clamp(20px,2.4vw,28px);line-height:1.2}
+.w-video-frame wistia-player,.w-video-frame video{display:block;width:100%;height:100%}
+.w-video-frame{position:relative;container-type:inline-size}
+.w-cover{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:6%;padding:0 6%;
+  border:0;background:var(--brown);color:var(--cream);font:inherit;text-align:left;cursor:pointer}
+.w-cover:focus-visible{outline:3px solid var(--olive);outline-offset:-6px}
+.w-cover img{width:42%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none}
+.w-cover-text{display:grid;gap:clamp(6px,2.2cqw,16px);justify-items:start;min-width:0}
+.w-cover-title{font-family:var(--display);font-size:clamp(22px,6.6cqw,48px);line-height:1.08}
+.w-cover-sub{font-size:clamp(13px,2.7cqw,19px);line-height:1.4}
+.w-cover-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+.w-cover-len{font-size:clamp(13px,2.3cqw,16px)}
+.w-cover-play{flex:none;display:grid;place-items:center;width:clamp(44px,10cqw,72px);aspect-ratio:1;border-radius:50%;background:var(--olive);color:var(--brown);transition:background-color .15s}
+.w-cover-play svg{width:46%;height:46%}
+.w-cover:hover .w-cover-play{background:var(--olive-hover)}
 .first-text{display:grid;gap:12px;min-width:0}
 .first h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .first p{margin:0;max-width:56ch}
@@ -519,8 +530,13 @@ const CONFIG = {
     videoRequests: "https://www.repatternco.com/video-requests" // Video requests on the website (the HUB in the app)
   },
   welcomeVideo: {                      // Dr. Lily's video on the thank-you page
-    wistiaId: "",                      // Wistia media ID (the code in the video's Wistia link)
-    aspect: 1.7778                     // 1.7778 for horizontal (16:9), 0.5625 for a vertical phone video
+    wistiaId: "",                      // Wistia media ID (the code in the video's Wistia link). When filled in, it is used instead of "file"
+    file: "https://d2ol7oe51mr4n9.cloudfront.net/user_39GCDzc5oSx7XggeArQsTg2707r/23fadb6b-12a8-4107-b92f-fd3de1739d7e.mp4",   // the 1:15 tour with subtitles
+    photo: "img/tour-lily.jpg",        // round photo on the cover, shown until someone presses play
+    title: "Watch this first",         // cover text
+    text: "Dr. Lily shows you how to get started",
+    length: "1 min 15 sec",
+    aspect: 1.537                      // width divided by height: 1.7778 for 16:9, 0.5625 for a vertical phone video
   },
   // Live Q&A with Dr. Lily: the next date is read from her Arketa schedule each time the page opens.
   // If Arketa doesn't answer, the page uses the Thursday rule below (first Thursday of the month, 12:00 PM Pacific, from January 2027).
@@ -777,12 +793,13 @@ const CONFIG = {
   /* ---- Dr. Lily's welcome video (Wistia, same player as the VSL pages) ---- */
   const V = CONFIG.welcomeVideo || {};
   const vId = /^[a-z0-9]+$/i.test(V.wistiaId || "") ? V.wistiaId : "";
+  const vFile = /^(https:\/\/|[\w./-]+$)/.test(V.file || "") ? V.file : "";
   const vAspect = Number(V.aspect) > 0 ? Number(V.aspect) : 0.5625;
   let videoReady = false;
   function setupVideo(){
     if (videoReady) return;
     videoReady = true;
-    if (!vId) return;                    // no video yet: keep the video area hidden (no placeholder)
+    if (!vId && !vFile) return;          // no video yet: keep the video area hidden (no placeholder)
     const first = $("#first"), frame = $("#w-video-frame");
     $("#w-video").hidden = false;
     first.classList.add("has-video");
@@ -794,7 +811,21 @@ const CONFIG = {
       });
       frame.innerHTML = '<wistia-player media-id="' + vId + '" aspect="' + vAspect + '"></wistia-player>';
     } else {
-      frame.innerHTML = '<div class="w-video-ph">Dr. Lily’s video is coming soon</div>';   // same placeholder as the VSL page
+      const v = document.createElement("video");
+      v.playsInline = true; v.preload = "none"; v.src = vFile;
+      v.setAttribute("aria-label", "Dr. Lily shows you how to get started");
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "w-cover";
+      b.innerHTML = '<img alt="" width="440" height="440"><span class="w-cover-text"><span class="w-cover-title"></span><span class="w-cover-sub"></span>' +
+        '<span class="w-cover-row"><span class="w-cover-play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="w-cover-len"></span></span></span>';
+      b.querySelector("img").src = V.photo;
+      b.querySelector(".w-cover-title").textContent = V.title;
+      b.querySelector(".w-cover-sub").textContent = V.text;
+      b.querySelector(".w-cover-len").textContent = V.length || "";
+      b.setAttribute("aria-label", "Play video: " + V.title + ". " + V.text + ". " + (V.length || ""));
+      b.addEventListener("click", () => { v.controls = true; b.remove(); v.focus(); const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+      frame.append(v, b);
+      v.addEventListener("error", () => { $("#w-video").hidden = true; first.classList.remove("has-video", "wide"); });   // if the file can't load, hide the area
     }
   }
 
